@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedPrep Free - Medical Study Tools</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+}
+
+header {
+    background: #1769aa;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #1769aa;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 7px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #0d4f82;
+}
+
+.result {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.dictionary-result {
+    line-height: 1.6;
+}
+
+.timer {
+    font-size: 42px;
+    text-align: center;
+    margin: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+    background: #172b4d;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🩺 MedPrep Free</h1>
+    <p>Free Medical Study Tools for MBBS & NEET-PG</p>
+</header>
+
+<div class="container">
+
+    <input
+        class="search"
+        id="search"
+        placeholder="Search medical term e.g. Endometriosis"
+        onkeyup="searchTerm()"
+    >
+
+    <div class="card dictionary-result" id="dictionary">
+        <h2>📚 Medical Dictionary</h2>
+        <p>Search for a medical term above.</p>
+    </div>
+
+    <br>
+
+    <div class="grid">
+
+        <!-- BMI -->
+        <div class="card">
+            <h2>⚖️ BMI Calculator</h2>
+
+            <input id="weight" type="number" placeholder="Weight (kg)">
+            <input id="height" type="number" placeholder="Height (cm)">
+
+            <button onclick="calculateBMI()">Calculate</button>
+
+            <div class="result" id="bmiResult"></div>
+        </div>
+
+        <!-- Anion Gap -->
+        <div class="card">
+            <h2>🧪 Anion Gap</h2>
+
+            <input id="na" type="number" placeholder="Na⁺ (mEq/L)">
+            <input id="cl" type="number" placeholder="Cl⁻ (mEq/L)">
+            <input id="hco3" type="number" placeholder="HCO₃⁻ (mEq/L)">
+
+            <button onclick="calculateAG()">Calculate</button>
+
+            <div class="result" id="agResult"></div>
+        </div>
+
+        <!-- Corrected Calcium -->
+        <div class="card">
+            <h2>🦴 Corrected Calcium</h2>
+
+            <input id="calcium" type="number" placeholder="Serum Ca (mg/dL)">
+            <input id="albumin" type="number" placeholder="Albumin (g/dL)">
+
+            <button onclick="calculateCalcium()">Calculate</button>
+
+            <div class="result" id="calciumResult"></div>
+        </div>
+
+        <!-- GCS -->
+        <div class="card">
+            <h2>🧠 GCS Calculator</h2>
+
+            <select id="eye">
+                <option value="4">Eye: Spontaneous (4)</option>
+                <option value="3">Eye: To voice (3)</option>
+                <option value="2">Eye: To pain (2)</option>
+                <option value="1">Eye: None (1)</option>
+            </select>
+
+            <select id="verbal">
+                <option value="5">Verbal: Oriented (5)</option>
+                <option value="4">Verbal: Confused (4)</option>
+                <option value="3">Verbal: Inappropriate words (3)</option>
+                <option value="2">Verbal: Incomprehensible sounds (2)</option>
+                <option value="1">Verbal: None (1)</option>
+            </select>
+
+            <select id="motor">
+                <option value="6">Motor: Obeys commands (6)</option>
+                <option value="5">Motor: Localizes pain (5)</option>
+                <option value="4">Motor: Withdraws (4)</option>
+                <option value="3">Motor: Abnormal flexion (3)</option>
+                <option value="2">Motor: Extension (2)</option>
+                <option value="1">Motor: None (1)</option>
+            </select>
+
+            <button onclick="calculateGCS()">Calculate</button>
+
+            <div class="result" id="gcsResult"></div>
+        </div>
+
+        <!-- Timer -->
+        <div class="card">
+            <h2>⏱️ Study Timer</h2>
+
+            <div class="timer" id="timer">25:00</div>
+
+            <button onclick="startTimer()">Start</button>
+            <button onclick="pauseTimer()">Pause</button>
+            <button onclick="resetTimer()">Reset</button>
+        </div>
+
+        <!-- Revision -->
+        <div class="card">
+            <h2>🔥 Rapid Revision</h2>
+
+            <p><b>Today's topic:</b></p>
+
+            <p>
+                Endometriosis → ectopic endometrial glands and stroma
+                outside the uterine cavity.
+            </p>
+
+            <button onclick="showFact()">Show NEET-PG Fact</button>
+
+            <div class="result" id="fact"></div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 MedPrep Free | Made for Medical Students
+</footer>
+
+
+<script>
+
+/* ---------------- DICTIONARY ---------------- */
+
+const dictionary = {
+
+    "endometriosis": {
+        meaning: "Presence of endometrial glands and stroma outside the uterine cavity.",
+        points: "Common symptoms: dysmenorrhea, chronic pelvic pain and infertility."
+    },
+
+    "nulliparous": {
+        meaning: "A woman who has never given birth to a viable infant.",
+        points: "Nulliparity ≠ infertility."
+    },
+
+    "celiac disease": {
+        meaning: "Immune-mediated disease triggered by gluten in genetically susceptible individuals.",
+        points: "Typical findings include villous atrophy and increased intraepithelial lymphocytes."
+    },
+
+    "steatorrhea": {
+        meaning: "Excess fat in stools.",
+        points: "Stools may be bulky, pale, greasy and difficult to flush."
+    },
+
+    "lga": {
+        meaning: "Large for gestational age.",
+        points: "Birth weight above the 90th percentile for gestational age."
+    },
+
+    "sga": {
+        meaning: "Small for gestational age.",
+        points: "Birth weight below the 10th percentile for gestational age."
+    }
+
+};
+
+function searchTerm() {
+
+    let query = document
+        .getElementById("search")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let box = document.getElementById("dictionary");
+
+    if (query === "") {
+        box.innerHTML = `
+            <h2>📚 Medical Dictionary</h2>
+            <p>Search for a medical term above.</p>
+        `;
+        return;
+    }
+
+    if (dictionary[query]) {
+
+        box.innerHTML = `
+            <h2>📚 ${query.toUpperCase()}</h2>
+            <p><b>Meaning:</b> ${dictionary[query].meaning}</p>
+            <p><b>Important:</b> ${dictionary[query].points}</p>
+        `;
+
+    } else {
+
+        box.innerHTML = `
+            <h2>📚 Medical Dictionary</h2>
+            <p>No result found.</p>
+            <p>Try: Endometriosis, Celiac disease, LGA, SGA, Steatorrhea</p>
+        `;
+    }
+}
+
+
+/* ---------------- BMI ---------------- */
+
+function calculateBMI() {
+
+    let weight = parseFloat(document.getElementById("weight").value);
+    let height = parseFloat(document.getElementById("height").value);
+
+    if (!weight || !height) {
+        document.getElementById("bmiResult").innerText =
+            "Please enter weight and height.";
+        return;
+    }
+
+    height = height / 100;
+
+    let bmi = weight / (height * height);
+
+    document.getElementById("bmiResult").innerText =
+        "BMI = " + bmi.toFixed(2);
+}
+
+
+/* ---------------- ANION GAP ---------------- */
+
+function calculateAG() {
+
+    let na = parseFloat(document.getElementById("na").value);
+    let cl = parseFloat(document.getElementById("cl").value);
+    let hco3 = parseFloat(document.getElementById("hco3").value);
+
+    if (isNaN(na) || isNaN(cl) || isNaN(hco3)) {
+        document.getElementById("agResult").innerText =
+            "Enter all values.";
+        return;
+    }
+
+    let ag = na - (cl + hco3);
+
+    document.getElementById("agResult").innerText =
+        "Anion Gap = " + ag + " mEq/L";
+}
+
+
+/* ---------------- CORRECTED CALCIUM ---------------- */
+
+function calculateCalcium() {
+
+    let ca = parseFloat(document.getElementById("calcium").value);
+    let albumin = parseFloat(document.getElementById("albumin").value);
+
+    if (isNaN(ca) || isNaN(albumin)) {
+        document.getElementById("calciumResult").innerText =
+            "Enter both values.";
+        return;
+    }
+
+    let corrected = ca + 0.8 * (4 - albumin);
+
+    document.getElementById("calciumResult").innerText =
+        "Corrected Ca = " + corrected.toFixed(2) + " mg/dL";
+}
+
+
+/* ---------------- GCS ---------------- */
+
+function calculateGCS() {
+
+    let eye = Number(document.getElementById("eye").value);
+    let verbal = Number(document.getElementById("verbal").value);
+    let motor = Number(document.getElementById("motor").value);
+
+    let total = eye + verbal + motor;
+
+    document.getElementById("gcsResult").innerText =
+        "GCS = " + total + "/15";
+}
+
+
+/* ---------------- TIMER ---------------- */
+
+let time = 25 * 60;
+let timerInterval = null;
+
+function updateTimer() {
+
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+
+    document.getElementById("timer").innerText =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+}
+
+function startTimer() {
+
+    if (timerInterval) return;
+
+    timerInterval = setInterval(function() {
+
+        if (time > 0) {
+
+            time--;
+            updateTimer();
+
+        } else {
+
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            alert("Study session complete! 🎉");
+        }
+
+    }, 1000);
+}
+
+function pauseTimer() {
+
+    clearInterval(timerInterval);
+    timerInterval = null;
+}
+
+function resetTimer() {
+
+    pauseTimer();
+
+    time = 25 * 60;
+
+    updateTimer();
+}
+
+
+/* ---------------- REVISION FACT ---------------- */
+
+function showFact() {
+
+    document.getElementById("fact").innerText =
+        "NEET-PG Fact: Endometriosis commonly causes secondary dysmenorrhea and infertility.";
+}
+
+</script>
+
+</body>
+</html>
